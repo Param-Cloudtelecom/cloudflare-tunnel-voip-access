@@ -1,0 +1,21 @@
+{
+  "_comment": "Example Cloudflare Access policy gating the admin UI hostname behind authentication, applied via the Cloudflare dashboard or Terraform cloudflare_access_application/cloudflare_access_policy resources.",
+  "application": {
+    "name": "Cloud PBX Admin",
+    "domain": "pbx-admin.example.com",
+    "session_duration": "8h",
+    "type": "self_hosted"
+  },
+  "policies": [
+    {
+      "name": "Admins only",
+      "decision": "allow",
+      "include": [
+        { "email_domain": { "domain": "example.com" } }
+      ],
+      "require": [
+        { "auth_method": { "auth_method": "mfa" } }
+      ]
+    }
+  ]
+}

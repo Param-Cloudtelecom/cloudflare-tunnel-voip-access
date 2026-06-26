@@ -1,0 +1,28 @@
+# cloudflared named tunnel config for a Cloud PBX admin UI.
+#
+# This exposes ONLY the web admin UI through Cloudflare's edge - SIP/RTP
+# never go through a Tunnel (Cloudflare Tunnel proxies HTTP/HTTPS and, for
+# WARP-enrolled private network access, TCP - it does not carry arbitrary
+# public UDP, which is what SIP/RTP need). SIP/RTP still need a direct,
+# firewalled port exposure (see ../fortinet-voip-firewall) - this tunnel
+# solves a different, narrower problem: getting the admin UI off the
+# public internet's port-scan surface entirely.
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: pbx-admin.example.com
+    service: https://localhost:443
+    originRequest:
+      noTLSVerify: true   # origin uses a self-signed cert; Cloudflare still
+                            # terminates real, trusted TLS for the public side
+
+  - hostname: pbx-api.example.com
+    service: http://localhost:5000   # freeswitch-cloud-pbx automation API
+    originRequest:
+      access:
+        required: true
+        teamName: "example-team"     # gated by Cloudflare Access (see access_policy.json)
+
+  - service: http_status:404
