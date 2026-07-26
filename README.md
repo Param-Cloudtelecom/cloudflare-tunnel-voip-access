@@ -1,5 +1,8 @@
 # cloudflare-tunnel-voip-access
 
+![License](https://img.shields.io/github/license/Param-Cloudtelecom/cloudflare-tunnel-voip-access) ![Top Language](https://img.shields.io/github/languages/top/Param-Cloudtelecom/cloudflare-tunnel-voip-access) ![Last Commit](https://img.shields.io/github/last-commit/Param-Cloudtelecom/cloudflare-tunnel-voip-access)
+
+
 Secure remote access to a Cloud PBX admin UI via a **named Cloudflare
 Tunnel** + **Access** (Zero Trust) policy — no inbound port open on the
 firewall for the web UI at all, and authentication enforced at Cloudflare's
